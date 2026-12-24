@@ -12,3 +12,4 @@ wheels/
 # Project Files
 constants.py
 logger.py
+game_state.jsonl
