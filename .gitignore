@@ -10,7 +10,6 @@ wheels/
 .venv
 
 # Project Files
-constants.py
 logger.py
 game_state.jsonl
 game_events.jsonl
