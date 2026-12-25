@@ -11,7 +11,6 @@ class CircleShape(pygame.sprite.Sprite):
             super().__init__(*self.containers)
         else:
             super().__init__()
-
         self.position: pygame.Vector2 = pygame.Vector2(x, y)
         self.velocity = pygame.Vector2(0, 0)
         self.radius = radius
@@ -23,3 +22,11 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt: float) -> None:
         # must override
         pass
+
+    def collides_with(self: object, other: object) -> bool:
+        min_safe_distance = self.radius + other.radius
+        actual_distance = self.position.distance_to(other.position)
+        if actual_distance <= min_safe_distance:
+            return True
+        else:
+            return False
